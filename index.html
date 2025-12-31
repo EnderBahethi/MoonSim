@@ -1,0 +1,303 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Artemis 2 High-Fidelity Simulator&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { margin: 0; background-color: #000; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* HUD / Legend Styling */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#hud {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 320px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(10, 10, 15, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #334;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #eee;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 15px rgba(0, 150, 255, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(5px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h2 { margin: 0 0 15px 0; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; color: #fff; border-bottom: 1px solid #445; padding-bottom: 10px;}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stage-item { display: flex; align-items: flex-start; margin-bottom: 12px; font-size: 0.9rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.color-indicator { min-width: 15px; height: 15px; border-radius: 50%; margin-right: 15px; margin-top: 3px; box-shadow: 0 0 8px currentColor; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Legend Colors */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.c-launch { background-color: #00ff00; color: #00ff00; } /* Green */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.c-orbit<span class="Apple-converted-space">  </span>{ background-color: #00ffff; color: #00ffff; } /* Cyan */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.c-heo<span class="Apple-converted-space">    </span>{ background-color: #aa00ff; color: #aa00ff; } /* Purple */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.c-tli<span class="Apple-converted-space">    </span>{ background-color: #ffcc00; color: #ffcc00; } /* Gold */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.c-flyby<span class="Apple-converted-space">  </span>{ background-color: #ff4400; color: #ff4400; } /* Orange Red */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.c-return { background-color: #ffffff; color: #ffffff; } /* White */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#controls-hint {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute; bottom: 20px; width: 100%; text-align: center; color: #556; font-size: 0.8rem; pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="hud"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Artemis II Profile&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stage-item"&gt;&lt;div class="color-indicator c-launch"&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;Launch (KSC)&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:0.75em; color:#aaa;"&gt;Ascent to Parking Orbit&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stage-item"&gt;&lt;div class="color-indicator c-orbit"&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;LEO Parking&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:0.75em; color:#aaa;"&gt;Systems Check&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stage-item"&gt;&lt;div class="color-indicator c-heo"&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;Hohmann Transfer&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:0.75em; color:#aaa;"&gt;Elliptical Orbit Raising&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stage-item"&gt;&lt;div class="color-indicator c-tli"&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;Trans-Lunar Injection&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:0.75em; color:#aaa;"&gt;Tangent Burn to Moon&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stage-item"&gt;&lt;div class="color-indicator c-flyby"&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;Lunar Flyby&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:0.75em; color:#aaa;"&gt;Free Return Trajectory&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stage-item"&gt;&lt;div class="color-indicator c-return"&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;Re-entry&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:0.75em; color:#aaa;"&gt;Shallow Atmospheric Interface&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="controls-hint"&gt;Left Click: Rotate • Right Click: Pan • Scroll: Zoom&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="importmap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="module"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import * as THREE from 'three';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import { OrbitControls } from 'three/addons/controls/OrbitControls.js';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 1. SCENE SETUP ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const scene = new THREE.Scene();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scene.background = new THREE.Color(0x020205);<span class="Apple-converted-space"> </span></p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Starfield</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const starGeo = new THREE.BufferGeometry();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const starCount = 6000;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const starPos = new Float32Array(starCount * 3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for(let i=0; i&lt;starCount*3; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>starPos[i] = (Math.random() - 0.5) * 1500;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const starMat = new THREE.PointsMaterial({color: 0xffffff, size: 0.6});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const stars = new THREE.Points(starGeo, starMat);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scene.add(stars);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 5000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>camera.position.set(50, 30, 100);<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const renderer = new THREE.WebGLRenderer({ antialias: true });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderer.setSize(window.innerWidth, window.innerHeight);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderer.setPixelRatio(window.devicePixelRatio);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderer.shadowMap.enabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.body.appendChild(renderer.domElement);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const controls = new OrbitControls(camera, renderer.domElement);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>controls.enableDamping = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>controls.dampingFactor = 0.05;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 2. LIGHTING ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sunLight = new THREE.DirectionalLight(0xffffff, 2.0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sunLight.position.set(-150, 30, 80);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>sunLight.castShadow = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scene.add(sunLight);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scene.add(new THREE.AmbientLight(0x404040, 0.5));<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const textureLoader = new THREE.TextureLoader();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 3. CELESTIAL BODIES ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const EARTH_RADIUS = 12;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const MOON_DISTANCE = 140;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// EARTH</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const earthGroup = new THREE.Group();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const earthMat = new THREE.MeshStandardMaterial({</p>
+<p class="p1"><span class="Apple-converted-space">            </span>map: textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bumpMap: textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bumpScale: 0.5,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>roughness: 0.6,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>metalness: 0.1</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const earth = new THREE.Mesh(new THREE.SphereGeometry(EARTH_RADIUS, 128, 128), earthMat);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>earthGroup.add(earth);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scene.add(earthGroup);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// MOON</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const moonMat = new THREE.MeshStandardMaterial({</p>
+<p class="p1"><span class="Apple-converted-space">            </span>map: textureLoader.load('https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_1k.jpg'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>displacementMap: textureLoader.load('https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.jpg'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>displacementScale: 0.3,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>roughness: 0.9</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const moon = new THREE.Mesh(new THREE.SphereGeometry(3.5, 64, 64), moonMat);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>moon.position.set(MOON_DISTANCE, 0, 0);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>scene.add(moon);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 4. ADVANCED TRAJECTORY CALCULATION ---</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// HELPER: Coordinate conversion</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getLatLon(lat, lon, radius) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const phi = (90 - lat) * (Math.PI / 180);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const theta = (lon + 180) * (Math.PI / 180);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return new THREE.Vector3(</p>
+<p class="p1"><span class="Apple-converted-space">                </span>-(radius * Math.sin(phi) * Math.cos(theta)),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>radius * Math.cos(phi),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>radius * Math.sin(phi) * Math.sin(theta)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// A. LAUNCH (Cape Canaveral -&gt; LEO)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Cape Canaveral is approx 28.5° N, 80.6° W</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const launchStart = getLatLon(28.5, -80.6, EARTH_RADIUS);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const leoAltitude = 2; // Simulating 2000km for visibility (scaled)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const parkingRadius = EARTH_RADIUS + leoAltitude;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// We calculate a point in orbit to merge into</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// We simply place the "orbit insertion" point 90 degrees East of launch to simulate ascent</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const launchEnd = new THREE.Vector3(parkingRadius, 0, 0); // Aligning with X-axis for simplicity later</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const launchCurve = new THREE.CubicBezierCurve3(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>launchStart,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(launchStart.x + 5, launchStart.y + 10, launchStart.z), // Vertical climb</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(parkingRadius - 2, 5, 0), // Pitch over</p>
+<p class="p1"><span class="Apple-converted-space">            </span>launchEnd // Insertion</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const launchPoints = launchCurve.getPoints(40);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// B. LEO PARKING ORBIT (Circular)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Simple circle segment</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const leoPoints = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for(let i=0; i&lt;=30; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const angle = (i/30) * (Math.PI/2); // Quarter orbit checkout</p>
+<p class="p1"><span class="Apple-converted-space">            </span>leoPoints.push(new THREE.Vector3(</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Math.cos(angle) * parkingRadius,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>0, // Equatorial for simplicity</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Math.sin(angle) * parkingRadius</p>
+<p class="p1"><span class="Apple-converted-space">            </span>));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// C. HOHMANN TRANSFER (Elliptical Orbit Raising)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Perigee = parkingRadius, Apogee = 30 (Arbitrary High Earth Orbit)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const perigee = parkingRadius;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const apogee = 35;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const semiMajor = (perigee + apogee) / 2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const eccentricity = (apogee - perigee) / (apogee + perigee);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const heoPoints = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// We orbit 1.5 times (Orbit raising maneuvers)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Equation: r = a(1-e^2) / (1 + e*cos(theta))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// We start theta at PI/2 because that's where our LEO segment ended</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for(let i=0; i&lt;=150; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const theta = (Math.PI/2) + (i/100) * (Math.PI * 2); // 1.5 loops</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const r = (semiMajor * (1 - eccentricity**2)) / (1 + eccentricity * Math.cos(theta - Math.PI/2)); // Phase shift to align perigee</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>heoPoints.push(new THREE.Vector3(</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Math.cos(theta) * r,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Math.sin(theta) * r * 0.2, // Slight inclination</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Math.sin(theta) * r</p>
+<p class="p1"><span class="Apple-converted-space">            </span>));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// D. TLI (Tangent Burn to Moon)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Start from end of HEO. Velocity is tangent there.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tliStart = heoPoints[heoPoints.length - 1];</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// We use a Cubic Bezier to ensure the first control point aligns with the HEO velocity</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// HEO velocity at that point is roughly (-1, 0, 0) direction</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tliCurve = new THREE.CubicBezierCurve3(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tliStart,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(tliStart.x - 20, tliStart.y, tliStart.z + 10), // Tangent extension</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(80, 20, 40), // Mid-course</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(MOON_DISTANCE - 10, 5, 10) // Near Moon</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tliPoints = tliCurve.getPoints(50);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// E. LUNAR FLYBY</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const flybyCurve = new THREE.CatmullRomCurve3([</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(MOON_DISTANCE - 10, 5, 10),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(MOON_DISTANCE + 8, 0, 0), // Behind Moon</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(MOON_DISTANCE - 5, -5, -10) // Sling out</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const flybyPoints = flybyCurve.getPoints(40);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// F. RETURN (Shallow Re-entry)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Start from flyby end</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const returnStart = flybyPoints[flybyPoints.length - 1];</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Calculate Splashdown point (Pacific)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const splashdown = getLatLon(32, -117, EARTH_RADIUS);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// To make it shallow, we create a "pre-entry" point just above the atmosphere</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// The vector from Pre-Entry -&gt; Splashdown should be roughly tangent to the surface</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// We cheat visually by placing the control point "skimming" the atmosphere</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const returnCurve = new THREE.CubicBezierCurve3(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>returnStart,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(80, -20, -20), // Mid-return</p>
+<p class="p1"><span class="Apple-converted-space">            </span>new THREE.Vector3(splashdown.x + 10, splashdown.y + 5, splashdown.z), // Shallow approach vector</p>
+<p class="p1"><span class="Apple-converted-space">            </span>splashdown</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const returnPoints = returnCurve.getPoints(60);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 5. MERGING &amp; COLORING ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const allPoints = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...launchPoints,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...leoPoints,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...heoPoints,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...tliPoints,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...flybyPoints,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...returnPoints</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const geometry = new THREE.BufferGeometry().setFromPoints(allPoints);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const colors = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Helper to push colors</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addColors(r, g, b, count) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for(let k=0; k&lt;count; k++) colors.push(r, g, b);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>addColors(0, 1, 0, launchPoints.length); <span class="Apple-converted-space">    </span>// Green (Launch)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addColors(0, 1, 1, leoPoints.length);<span class="Apple-converted-space">        </span>// Cyan (LEO)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addColors(0.7, 0, 1, heoPoints.length);<span class="Apple-converted-space">      </span>// Purple (HEO)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addColors(1, 0.8, 0, tliPoints.length);<span class="Apple-converted-space">      </span>// Gold (TLI)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addColors(1, 0.3, 0, flybyPoints.length);<span class="Apple-converted-space">    </span>// Orange (Flyby)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addColors(1, 1, 1, returnPoints.length); <span class="Apple-converted-space">    </span>// White (Return)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const material = new THREE.LineBasicMaterial({ vertexColors: true, linewidth: 2 });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const trajectoryLine = new THREE.Line(geometry, material);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scene.add(trajectoryLine);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 6. ANIMATION LOOP ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function animate() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>requestAnimationFrame(animate);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>controls.update();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Rotate Earth and Moon</p>
+<p class="p1"><span class="Apple-converted-space">            </span>earth.rotation.y += 0.0005;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>moon.rotation.y += 0.001;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderer.render(scene, camera);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('resize', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>camera.aspect = window.innerWidth / window.innerHeight;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>camera.updateProjectionMatrix();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderer.setSize(window.innerWidth, window.innerHeight);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>animate();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
